@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; media-src 'self'; base-uri 'self'; form-action 'none'; object-src 'none'">
+{% if noindex !== false %}<meta name="robots" content="noindex, nofollow">{% endif %}
+<title>{{ title }}</title>
+<meta name="description" content="{{ description }}">
+<link rel="preload" href="/assets/fonts/figtree-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/source-serif-4-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/deck.css">
+</head>
+<body{% if expires %} data-expires="{{ expires }}"{% endif %}>
+{% if expires %}
+<div class="deck-expired" role="status"><div>
+  <h1>These slides are no longer online</h1>
+  <p>They were available until {{ expiresLabel or expires }}. More of my work is on <a href="https://jdranpariya.com">jdranpariya.com</a>.</p>
+</div></div>
+{% endif %}
+<main class="deck-viewport">
+  <div class="deck" aria-roledescription="slide deck">
+    <div class="cam-guide" aria-hidden="true">webcam area</div>
+    {{ content | safe }}
+    <div class="deck-count" aria-live="polite"></div>
+    <div class="deck-help">→ / space next · ← back · F fullscreen · C webcam area · R recording mode</div>
+  </div>
+</main>
+<button type="button" class="deck-nav is-prev" aria-label="Previous">‹</button>
+<button type="button" class="deck-nav is-next" aria-label="Next">›</button>
+<div class="deck-progress" aria-hidden="true"></div>
+<script src="/assets/js/deck.js" defer></script>
+</body>
+</html>

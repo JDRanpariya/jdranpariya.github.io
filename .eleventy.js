@@ -92,6 +92,8 @@ export default function (eleventyConfig) {
   // Persist the GitHub Pages custom-domain binding in every deploy artifact.
   eleventyConfig.addPassthroughCopy({ CNAME: "CNAME" });
   eleventyConfig.addPassthroughCopy({ "public/data": "data" });
+  // Slide-deck media (layouts/deck.njk, src/slides/*). See docs/slides.md.
+  eleventyConfig.addPassthroughCopy({ "assets/decks": "assets/decks" });
 
   // CSS is written directly to build/css/ by PostCSS (see package.json
   // css:build script) — no passthrough needed. A previous addPassthroughCopy("build/css")

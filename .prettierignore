@@ -48,3 +48,8 @@ apps/research/site/_includes/public.njk
 # Nunjucks control flow with conditional </ol> inside {% if %} confuses the jinja parser
 src/sitemap.html.njk
 apps/research/site/robots.njk
+
+# Slide decks: Nunjucks {% call %} blocks and macros break the jinja parser
+src/_includes/components/deck/
+src/_includes/layouts/deck.njk
+src/slides/
