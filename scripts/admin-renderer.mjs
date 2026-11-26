@@ -16,7 +16,7 @@ import {
 } from "./admin-authoring.mjs";
 import { folderChildren } from "./folder-index.mjs";
 import { noteHtml, researchRoute } from "../apps/research/lib/note-authoring.mjs";
-import { researchArticle } from "../apps/research/lib/reading-pages.mjs";
+import { researchArticle, researchSiteSourceRoot } from "../apps/research/lib/reading-pages.mjs";
 import { photoGallery } from "./photo-gallery.mjs";
 import { explicitAutoLinks } from "./markdown-links.mjs";
 
@@ -182,40 +182,50 @@ export function renderDocument(source, path, files = []) {
 
 export function buildFileTree(files, query = "") {
   const root = { directories: new Map(), files: [] };
-  for (const file of files) {
-    const readingPage = researchArticle(file.path);
-    if (
-      query &&
-      !`${file.path} ${readingPage?.label || ""}`
-        .toLowerCase()
-        .replaceAll("-", " ")
-        .includes(query.toLowerCase().replaceAll("-", " "))
-    )
+  const entries = files.map((file) => ({ file, article: researchArticle(file.path) }));
+  // Find branches before filtering, so search cannot turn an overview into a leaf.
+  const articleFolders = new Set();
+  for (const { article } of entries) {
+    if (!article) continue;
+    const parts = article.slug.split("/");
+    while (parts.length > 1) {
+      parts.pop();
+      articleFolders.add(parts.join("/"));
+    }
+  }
+  const normalize = (value) => value.toLowerCase().replaceAll("-", " ");
+  const search = normalize(query);
+  for (const { file, article } of entries) {
+    const overview = articleFolders.has(article?.slug);
+    const labels = article?.label.split(" / ");
+    const displayName = overview ? "Overview" : labels?.at(-1);
+    if (!normalize(`${file.path} ${article?.label || ""} ${displayName || ""}`).includes(search))
       continue;
     const personal = file.path.startsWith("src/");
-    const parts = [
-      personal ? "Personal site" : "Research site",
-      ...(readingPage
-        ? [readingPage.label]
-        : file.path.slice(personal ? 4 : "apps/research/content/".length).split("/")),
-    ];
+    const site = personal ? "Personal site" : "Research site";
+    const contentRoot = personal ? "src" : "apps/research/content";
+    const relative = file.path.slice((article ? researchSiteSourceRoot : contentRoot).length + 1);
+    const parts = relative.split("/").slice(0, article && !overview ? -2 : -1);
     let node = root;
-    let key = "";
-    let sourcePath = personal ? "src" : "apps/research/content";
-    for (const part of parts.slice(0, -1)) {
-      key += `${key ? "/" : ""}${part}`;
-      if (key.includes("/")) sourcePath += `/${part}`;
-      if (!node.directories.has(part))
-        node.directories.set(part, {
-          name: part,
-          key,
-          path: sourcePath,
-          directories: new Map(),
-          files: [],
-        });
-      node = node.directories.get(part);
+    let sourcePath = article ? researchSiteSourceRoot : contentRoot;
+    let key = site;
+    function descend(id, folder) {
+      if (!node.directories.has(id))
+        node.directories.set(id, { ...folder, directories: new Map(), files: [] });
+      node = node.directories.get(id);
     }
-    node.files.push(readingPage ? { ...file, displayName: readingPage.label } : file);
+    descend(site, { name: site, key, path: contentRoot });
+    for (const [index, part] of parts.entries()) {
+      sourcePath += `/${part}`;
+      key = article ? sourcePath : `${key}/${part}`;
+      descend(article ? sourcePath : part, {
+        name: labels?.[index] ?? part,
+        key,
+        path: sourcePath,
+        articleFolder: Boolean(article),
+      });
+    }
+    node.files.push(article ? { ...file, displayName, folderOverview: overview } : file);
   }
   return root;
 }

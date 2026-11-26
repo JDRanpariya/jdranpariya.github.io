@@ -16,6 +16,20 @@ export function FileTree({ files, query, current, layout, setLayout, onOpen, onC
       order: [...previous.order.filter((key) => !siblings.includes(key)), ...order],
     }));
   }
+  const fileView = (file) => (
+    <button
+      key={file.path}
+      type="button"
+      className="admin-file-button"
+      data-file-path={file.path}
+      aria-current={current === file.path ? "page" : undefined}
+      data-draft={file.localOnly || undefined}
+      title={file.path}
+      onClick={() => onOpen(file.path)}
+    >
+      {file.displayName || file.path.split("/").at(-1)}
+    </button>
+  );
   function nodeView(node, depth = 0) {
     const dirs = [...node.directories.values()].sort(
       (a, b) => rank(a.key) - rank(b.key) || a.name.localeCompare(b.name)
@@ -23,12 +37,14 @@ export function FileTree({ files, query, current, layout, setLayout, onOpen, onC
     const siblings = dirs.map((folder) => folder.key);
     return (
       <>
+        {node.files.filter((file) => file.folderOverview).map(fileView)}
         {dirs.map((folder) => (
           <div key={folder.key} className="admin-folder-group">
             <details
               className="admin-folder"
               data-folder={folder.key}
               data-root={depth === 0 || undefined}
+              data-article-folder={folder.articleFolder || undefined}
               open={Boolean(query) || layout.folders[folder.key] !== false}
             >
               <summary
@@ -74,7 +90,7 @@ export function FileTree({ files, query, current, layout, setLayout, onOpen, onC
               </summary>
               {nodeView(folder, depth + 1)}
             </details>
-            {!folder.path.startsWith("src/now") && (
+            {!folder.articleFolder && !folder.path.startsWith("src/now") && (
               <div className="admin-folder-actions">
                 {["file", "folder"].map((kind) => (
                   <button
@@ -92,20 +108,7 @@ export function FileTree({ files, query, current, layout, setLayout, onOpen, onC
             )}
           </div>
         ))}
-        {node.files.map((file) => (
-          <button
-            key={file.path}
-            type="button"
-            className="admin-file-button"
-            data-file-path={file.path}
-            aria-current={current === file.path ? "page" : undefined}
-            data-draft={file.localOnly || undefined}
-            title={file.path}
-            onClick={() => onOpen(file.path)}
-          >
-            {file.displayName || file.path.split("/").at(-1)}
-          </button>
-        ))}
+        {node.files.filter((file) => !file.folderOverview).map(fileView)}
       </>
     );
   }

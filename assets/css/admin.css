@@ -872,6 +872,9 @@ textarea:focus-visible {
 .admin-folder > summary::-webkit-details-marker {
   display: none;
 }
+.admin-folder[data-article-folder] > summary {
+  padding-inline-end: 0.75rem;
+}
 .admin-folder > summary::before {
   content: "›";
   width: 0.65rem;

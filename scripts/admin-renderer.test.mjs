@@ -58,7 +58,7 @@ test("research overview spacing uses the same responsive gap-based grid in site 
   expect(previewBuilder).toContain('readFile("apps/research/client/research.css", "utf8")');
 });
 
-test("every public research reading page is editable with a correct URL, tree label and shared preview", async () => {
+test("every public research reading page is editable with a correct URL, searchable tree and shared preview", async () => {
   const sources = (await readdir("apps/research/site", { recursive: true }))
     .filter((path) => path.endsWith(".md"))
     .map((path) => `apps/research/site/${path}`)
@@ -67,11 +67,15 @@ test("every public research reading page is editable with a correct URL, tree la
   expect(articles.map((page) => page.path).sort()).toEqual(sources);
   const future = { path: "apps/research/site/future-topic/reading/index.md" };
   const files = [...articles.map((page) => ({ path: page.path })), future];
-  const tree = buildFileTree(files);
-  expect(tree.directories.get("Research site").files.map((file) => file.displayName)).toEqual([
-    ...articles.map((page) => page.label),
-    "Future Topic / Reading",
-  ]);
+  const treeFiles = (node) => [
+    ...node.files,
+    ...Array.from(node.directories.values()).flatMap(treeFiles),
+  ];
+  expect(
+    treeFiles(buildFileTree(files))
+      .map((file) => file.path)
+      .sort()
+  ).toEqual(files.map((file) => file.path).sort());
   expect(sourceDirectories(files)).not.toContain("apps/research/site");
   for (const page of articles) {
     const source = await readFile(page.path, "utf8");
@@ -82,12 +86,52 @@ test("every public research reading page is editable with a correct URL, tree la
     expect(result.bodyHtml).toMatch(/<h1(?:\s[^>]*)?>[^<]+<\/h1>/);
     expect(result.bodyHtml).not.toContain("{#");
     expect(result.bodyHtml).not.toContain("post-hero");
-    expect(buildFileTree(files, page.label).directories.get("Research site")?.files).toContainEqual(
-      { path: page.path, displayName: page.label }
+    expect(treeFiles(buildFileTree(files, page.label))).toContainEqual(
+      expect.objectContaining({ path: page.path })
     );
   }
   expect(renderDocument("# Future reading", future.path).researchReading).toBe(true);
   expect(sourceUrl(future.path)).toBe("https://research.jdranpariya.com/future-topic/reading/");
+});
+
+test("research branches group editable overviews and leaf pages without flattening search results", () => {
+  const root = "apps/research/site";
+  const bio = `${root}/bio-inspired`;
+  const levin = `${bio}/levin-platonic-space`;
+  const files = [
+    "apps/research/content/bio-inspired/local-note.md",
+    `${bio}/index.md`,
+    `${levin}/index.md`,
+    `${levin}/mathematics/index.md`,
+    `${levin}/papers/index.md`,
+    `${root}/publications/index.md`,
+    `${root}/future-topic/subtopic/index.md`,
+  ].map((path) => ({ path }));
+  const research = (query) => buildFileTree(files, query).directories.get("Research site");
+  const levinFolder = (query) => research(query).directories.get(bio).directories.get(levin);
+  expect(research().directories.get("bio-inspired").files[0].path).toBe(files[0].path);
+  expect(research().directories.get(bio)).toMatchObject({
+    name: "Bio-inspired",
+    files: [{ path: files[1].path, displayName: "Overview" }],
+  });
+  expect(levinFolder()).toMatchObject({
+    name: "Levin Platonic Space",
+    path: levin,
+    articleFolder: true,
+    files: [
+      { path: files[2].path, displayName: "Overview", folderOverview: true },
+      { path: files[3].path, displayName: "Mathematics" },
+      { path: files[4].path, displayName: "Papers" },
+    ],
+  });
+  expect(levinFolder("Mathematics").files.map((file) => file.path)).toEqual([files[3].path]);
+  expect(levinFolder("Levin Platonic Space Overview").files.map((file) => file.path)).toEqual([
+    files[2].path,
+  ]);
+  expect(research().files).toMatchObject([{ path: files[5].path, displayName: "Publications" }]);
+  expect(research().directories.get(`${root}/future-topic`).files).toMatchObject([
+    { path: files[6].path, displayName: "Subtopic" },
+  ]);
 });
 
 test("degree abbreviations stay plain text while intentional links survive in every renderer", () => {

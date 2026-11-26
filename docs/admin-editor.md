@@ -5,6 +5,8 @@ research articles follow `apps/research/site/<slug>/index.md` (nested slugs are
 supported). The same path rule drives the live editor, read-only local preview,
 Eleventy article rendering, and the research Worker's generated route table.
 There is no per-page admin registry or additional API request per file.
+The sidebar groups nested articles by their source directories. A folder's
+`index.md` is editable as **Overview**; pages with no children appear as files.
 
 `reading-pages.mjs` also holds the deliberately curated top navigation. That
 list is not an access-control list. Adding a Markdown article does not add a
