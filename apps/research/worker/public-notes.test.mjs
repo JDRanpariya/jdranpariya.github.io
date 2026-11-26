@@ -5,6 +5,39 @@ import { noteHtml, parseNote } from "../lib/note-authoring.mjs";
 import { researchReadingPages, researchReadingPageKinds } from "../lib/reading-pages.mjs";
 import nunjucks from "nunjucks";
 
+test("HTTP research pages redirect to their HTTPS URL before accessing assets or private data", async () => {
+  const env = {
+    ASSETS: {
+      fetch: () => {
+        throw new Error("Must redirect before fetching assets");
+      },
+    },
+    DB: {
+      prepare: () => {
+        throw new Error("Must not consult private data");
+      },
+    },
+  };
+  for (const path of [
+    "/",
+    "/reinforcement-learning/?utm_source=test",
+    "/library/neuroai",
+    "/bio-inspired/levin-platonic-space/books/",
+  ]) {
+    const response = await worker.fetch(new Request(`http://research.jdranpariya.com${path}`), env);
+    expect(response.status).toBe(301);
+    expect(response.headers.get("location")).toBe(`https://research.jdranpariya.com${path}`);
+  }
+});
+
+test("local research development remains usable over HTTP", async () => {
+  const response = await worker.fetch(new Request("http://127.0.0.1:8790/"), {
+    ASSETS: { fetch: async () => new Response("Local research") },
+  });
+  expect(response.status).toBe(200);
+  expect(await response.text()).toBe("Local research");
+});
+
 test("the index exposes both collections and sign-in even with no published entries", () => {
   const source = readFileSync(new URL("../site/index/index.njk", import.meta.url), "utf8");
   expect(source).toContain('href="/library/great-minds"');

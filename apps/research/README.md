@@ -56,7 +56,7 @@ Run `bun run check` for lint, unit tests, and a fresh build. With the local Work
 
 ### Updating the reviewed lab inventories
 
-The reviewed release of 15 October 2026 contains NeuroAI 633, Bio-inspired 510, AI/ML for Science 1,018 and RL 562. Great Minds now contains 893 people and 996 reading paths after the historical expansion: 518 retained from the original 872 and 375 additions across history. The 354 withheld originals and their annotations remain recoverable. The first three tracks contain 2,107 distinct units; memberships overlap. The emerging-groups follow-up adds 23 memberships: 22 new identities and Michael Frank’s LNCC, already present in RL, now also in NeuroAI with the same stable ID. Existing IDs, resource records and annotations are preserved. Research quality evaluation belongs to Jay.
+The reviewed release of 15 October 2026 contains NeuroAI 633, Bio-inspired 510, AI/ML for Science 1,018 and RL 562. Great Minds now contains 911 people and 1,044 reading paths: 518 retained from the original 872, 375 historical-expansion additions, and 18 additions from Michael Levin’s Scientists list with corrected author identities. The 354 withheld originals and their annotations remain recoverable. The first three tracks contain 2,107 distinct units; memberships overlap. The emerging-groups follow-up adds 23 memberships: 22 new identities and Michael Frank’s LNCC, already present in RL, now also in NeuroAI with the same stable ID. Existing IDs, resource records and annotations are preserved. Research quality evaluation belongs to Jay.
 
 The latest audit and source-linked additions are in `/Users/jdranpariya/Developer/AGI/neuroai-census/canonical-v3/audits/emerging-groups-2026-10-15/report.md`. The canonical folder retains source frames, identity reconciliation and review decisions. All eight named follow-ups in this batch are resolved. Optional personal-team-site and research-plan discovery for new additions remains marked partial; this update completes discovery verification and catalog publication.
 
@@ -137,19 +137,17 @@ The original census CSVs remain intact. Excluded or unresolved entries are hidde
 
 Sourced corrections to canonical metadata live in `data/source/catalog-metadata-corrections.json`; they change displayed metadata without changing record IDs.
 
-## Great Minds: approaches and reading
+## Great Minds: scientific style and taste — 27 October 2026
 
-The 15 October 2026 release uses expressed approaches to life, inquiry and creative practice as its inclusion rule. Achievement and reputation alone are insufficient. It contains 893 people with 996 linked works; all 872 original records have a recorded decision. New discoveries include historical and living people beyond that baseline.
+The active catalog matches the user’s ten-era reading list: **845 entries and 904 selected reading paths**. The user retained 24 bibliographic source leads plus Zelmanov after supplying his interview, and omitted eight other names. These 25 entries display names and linked works only, using `perspectiveBasis: reading_list`; inclusion does not certify depth. Preserve this explicit selection rather than reapplying earlier exclusions. The earlier 820-entry/879-path passage-reviewed projection remains historical provenance.
 
-The reviewed source is `data/source/great-minds-reflections.json`. Its source packets, all screening decisions, source-access records and reconciliation code live at `/Users/jdranpariya/Developer/AGI/great-minds-web-census/historical-expansion-2026-10-15/`. Start with that folder’s `README.md` and `reports/final-review.md`. The original `data/source/great_minds_census.csv` is unchanged. The importer rejects partial baseline audits, changed baseline hashes, identity changes and private annotation fields.
+The aim is developing scientific style and taste; vision-to-experiment is one component. Loose era labels remain searchable. The existing Obsidian note retains compact numbered entries, with one line per person.
 
-To rebuild after a reviewed directory update:
+The authoritative source remains `data/source/great-minds-reflections.json`; the original census CSV is unchanged. Audit, frozen before-state, exact note projection, stable identity mapping, loci/access ledger and reconciliation/verification scripts live at `/Users/jdranpariya/Developer/AGI/great-minds-web-census/study/source-depth-review-2026-10-27/`. Retained IDs, names and canonical URLs are unchanged; removed entries’ saved annotations remain in D1. No database or annotation writes occur. `provenance.selection_reviews` records the review ledger and note hashes. Historical selection/additive packets must not override this source.
+
+To rebuild and verify:
 
 ```sh
-cd /Users/jdranpariya/Developer/AGI/great-minds-web-census/historical-expansion-2026-10-15
-python3 tools/reconcile.py --finalize
-cp reviewed-great-minds-reflections.json /Users/jdranpariya/Developer/projects/personal-site/apps/research/data/source/great-minds-reflections.json
-cd /Users/jdranpariya/Developer/projects/personal-site/apps/research
 bun run catalog:build
 python3 scripts/test_great_minds_reflections.py
 bun run check
@@ -158,4 +156,8 @@ bunx wrangler deploy --config wrangler.jsonc
 RESEARCH_BASE_URL=https://research.jdranpariya.com bun scripts/smoke-research.mjs
 ```
 
-Run `tools/validate_release.py` from the dated audit folder before deployment; its source/hash/link checks must pass against the rebuilt catalog. Refresh changed URLs through `tools/check_links.py` before validating. Confirm the existing personal Cloudflare account in `whoami`; no new account, auth provider or database migration is required. The baseline IDs remain stable, new people get deterministic IDs, and removed entries’ notes stay in D1. This process changes the active source projection only. The library still uses incremental loading and existing editing controls. Search also matches alternate names, work titles, perspective text and accent-free spellings.
+The importer guards the complete 872-person baseline audit, original source hash and identities. The current user-selection verification is stored at `/Users/jdranpariya/Developer/AGI/great-minds-web-census/study/source-access-followup-2026-10-27/user-selection-verification.json`; it checks the note/catalog projection, compact numbering and preservation of all 820 prior records. The earlier source-depth verifier targets its historical snapshot. Confirm the existing personal Cloudflare account before deployment. The 23 October 853-person/1,049-link projection is historical.
+
+## Levin Scientists additions — 22 October 2026
+
+The additive review at `/Users/jdranpariya/Developer/AGI/great-minds-web-census/study/levin-scientists-2026-10-22/` maps all 19 source headings and 47 readings from Levin’s Scientists page. It adds 18 identities (16 missing listed scientists plus Anna Gurwitsch and Paul Weiss the philosopher after attribution corrections), enriches three existing entries, and adds 48 reading paths including Noether’s original paper. Existing IDs, the 872-person original audit, historical source hash and prior readings are preserved. The reviewed source’s `provenance.additive_reviews` records this separate packet; do not rerun the old historical reconciliation without applying the additive merge, or silently replace the historical approval hashes. Reading paths distinguish primary works, translated material, biographies, edited collections and unresolved edition leads. The source-list import is not a claim to have read every work or validated historical scientific claims.

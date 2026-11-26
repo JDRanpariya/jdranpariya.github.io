@@ -40,6 +40,23 @@ const person: CatalogRecord = {
 };
 
 describe("Great Minds reflective reading paths", () => {
+  it("shows only linked works for a personal reading-list entry", () => {
+    const record = { ...person, perspectiveBasis: "reading_list" };
+    catalogRecordSchema.parse(record);
+    const html = renderToStaticMarkup(<GreatMindResources record={record} />);
+    assert.match(html, /A reflective lecture/u);
+    assert.match(html, /href="https:\/\/archive.example.org\/lecture"/u);
+    for (const text of [
+      record.perspective,
+      "Start with",
+      "1991",
+      record.readingPaths![0].whyRead,
+      record.readingPaths![0].accessNote,
+    ]) {
+      if (text) assert.ok(!html.includes(text), `Reading list should omit ${text}`);
+    }
+  });
+
   it("renders usable source links and states the basis of limited access", () => {
     catalogRecordSchema.parse(person);
     const html = renderToStaticMarkup(<GreatMindResources record={person} />);

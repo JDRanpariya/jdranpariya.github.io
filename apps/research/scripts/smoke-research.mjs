@@ -109,7 +109,7 @@ const bioSource = readFileSync(new URL("../site/bio-inspired/index.md", import.m
 const bioUrls = [...bioSource.matchAll(/^\s*- \[[^\]]+\]\((https:\/\/[^)]+)\)/gmu)].map(
   (match) => match[1]
 );
-if (bioUrls.length !== 48) throw new Error("Expected all 48 Bio-inspired paper links.");
+if (bioUrls.length !== 50) throw new Error("Expected all 50 Bio-inspired paper links.");
 for (const url of bioUrls) {
   if (!bioinspired.includes(`href="${url}"`))
     throw new Error(`Bio-inspired paper link missing from public HTML: ${url}`);

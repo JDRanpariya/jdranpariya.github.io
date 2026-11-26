@@ -241,6 +241,12 @@ async function annotations(request: Request, env: Environment): Promise<Response
 const researchWorker = {
   async fetch(request: Request, env: Environment): Promise<Response> {
     const url = new URL(request.url);
+    // Keep one public URL per page; never serve a duplicate HTTP document.
+    // Local Wrangler development intentionally remains HTTP.
+    if (url.hostname === "research.jdranpariya.com" && url.protocol === "http:") {
+      url.protocol = "https:";
+      return Response.redirect(url, 301);
+    }
     const path = url.pathname.replace(/\/$/u, "") || "/";
     try {
       if (path === "/index" && request.method === "GET") return publicIndex(request, env);
