@@ -63,6 +63,10 @@ const FAVORITE_WRITING_SLUGS = [
 ];
 
 export default function (eleventyConfig) {
+  // Dev server: reload the whole page on change. The default DOM diffing patches the HTML
+  // in place without re-running scripts, which wipes layout that deck.js sets (timelines).
+  eleventyConfig.setServerOptions({ domDiff: false });
+
   eleventyConfig.addFilter("jsonLdScript", jsonLdScript);
   eleventyConfig.addGlobalData("nonContentTags", NON_CONTENT_TAGS);
   const includeDrafts = process.env.ELEVENTY_ENV !== "prod";

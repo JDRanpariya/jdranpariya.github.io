@@ -8,15 +8,15 @@
 {# A slide. `dots` shows stage dots (use when the slide has more than one stage).
    `mode`: "track" (default; stages slide horizontally) or "reveal" (one stage,
    elements with data-step="n" light up in order). Body = one or more stage() calls. #}
-{% macro slide(kicker="", title="", lede="", dots=false, mode="track", display=false, wide=false) %}
+{% macro slide(kicker="", title="", lede="", dots=false, mode="track", display=false, wide=false, axis="y", titleSize="") %}
 <section class="slide" aria-roledescription="slide">
   <header class="slide-head{% if wide %} is-wide{% endif %}">
     {% if kicker %}<div class="kicker">{{ kicker | safe }}</div>{% endif %}
-    {% if title %}<h1{% if display %} class="is-display"{% endif %}>{{ title | safe }}</h1>{% endif %}
+    {% if title %}<h1{% if display %} class="is-display"{% endif %}{% if titleSize %} style="font-size:{{ titleSize }}px;white-space:nowrap"{% endif %}>{{ title | safe }}</h1>{% endif %}
     {% if lede %}<p class="lede">{{ lede | safe }}</p>{% endif %}
     {% if dots %}<div class="dots"></div>{% endif %}
   </header>
-  <div class="stages"><div class="track{% if mode == 'reveal' %} is-reveal{% endif %}">
+  <div class="stages"><div class="track{% if mode == 'reveal' %} is-reveal{% endif %}{% if axis == 'y' %} is-vertical{% endif %}">
     {{ caller() }}
   </div></div>
 </section>
@@ -49,6 +49,32 @@
 {% endmacro %}
 
 {# Labelled bullet points: items = [{label, text}] #}
+{# Still image or figure. fit="contain" for charts (no cropping), "cover" for photos. #}
+{% macro image(src, caption="", height="", fit="cover", alt="") %}
+<figure class="media">
+  <div class="media-frame"{% if height %} style="--h:{{ height }}px"{% endif %}>
+    <img src="{{ src }}" alt="{{ alt or caption | striptags }}" style="object-fit:{{ fit }}{% if fit == 'contain' %};background:transparent{% endif %}">
+  </div>
+  {% if caption %}<figcaption>{{ caption | safe }}</figcaption>{% endif %}
+</figure>
+{% endmacro %}
+
+{# Success rates with 95 % intervals, two arms per row (A = control, B = variant).
+   rows = [{name, note, a: {k, p, lo, hi}, b: {k, p, lo, hi}}]; p/lo/hi in percent; n = trials per arm. #}
+{% macro intervals(rows, n, labels=["A","B"], note="") %}
+<div class="ivals">
+  <div class="ivals-legend"><span class="dot"></span>{{ labels[0] | safe }}<span class="dot is-b"></span>{{ labels[1] | safe }}</div>
+  {% for r in rows %}<div class="ivals-row">
+    <div class="name">{{ r.name | safe }}{% if r.note %}<span>{{ r.note | safe }}</span>{% endif %}</div>
+    <div class="ivals-track">
+      {% for arm in [r.a, r.b] %}<div class="ival{% if loop.index == 2 %} is-b{% endif %}" style="--lo:{{ arm.lo }}%;--hi:{{ arm.hi }}%;--p:{{ arm.p }}%"><i class="ci"></i><i class="pt"></i><b>{{ arm.k }}/{{ n }}</b></div>{% endfor %}
+    </div>
+  </div>{% endfor %}
+  <div class="ivals-axis"><span style="left:0">0</span><span style="left:25%">25</span><span style="left:50%">50</span><span style="left:75%">75</span><span style="left:100%">100</span></div>
+  {% if note %}<p class="note">{{ note | safe }}</p>{% endif %}
+</div>
+{% endmacro %}
+
 {% macro points(items) %}
 <ul class="points">{% for it in items %}<li>{% if it.label %}<span class="lbl">{{ it.label }}</span>{% endif %}{{ it.text | safe }}</li>{% endfor %}</ul>
 {% endmacro %}
@@ -69,8 +95,8 @@
 {% endmacro %}
 
 {# Cards with a top rule: items = [{label, title, text}] #}
-{% macro cards(items) %}
-<div class="cards" style="--n:{{ items.length }}">{% for it in items %}<div class="card"><span class="lbl">{{ it.label | safe }}</span><h3>{{ it.title | safe }}</h3><p>{{ it.text | safe }}</p></div>{% endfor %}</div>
+{% macro cards(items, cols="", compact=false) %}
+<div class="cards{% if compact %} is-compact{% endif %}" style="--n:{{ cols or items.length }}">{% for it in items %}<div class="card"><span class="lbl">{{ it.label | safe }}</span>{% if it.title %}<h3>{{ it.title | safe }}</h3>{% endif %}<p>{{ it.text | safe }}</p></div>{% endfor %}</div>
 {% endmacro %}
 
 {# Question ladder: items = [{tag, question, rows: [[term, text], …]}]. In a reveal slide, rung n has data-step n. #}
@@ -102,13 +128,13 @@
 
 {# Gantt timeline (linear axis; dates are decimal years).
    tl = {start, end, ticks: "2019,2020,…", legend?: [{label, level}],
-         rows: [{lane?, bars: [{a, b, text, small?, level?: "hi"|"mid", when?, popTitle?, pop?: [..]}],
+         rows: [{lane?, cite?, bars: [{a, b, text, small?, level?: "hi"|"mid", when?, popTitle?, pop?: [..]}],
                  marks?: [{at, text, when?, pop?: [..]}]}]}
    On narrow screens the timeline becomes a dated list (deck.css, .is-fluid). #}
 {% macro timeline(tl) %}
 <div class="timeline" data-start="{{ tl.start }}" data-end="{{ tl.end }}" data-ticks="{{ tl.ticks }}">
   {% if tl.legend %}<div class="legend">{% for l in tl.legend %}<span><i class="is-{{ l.level }}"></i>{{ l.label }}</span>{% endfor %}</div>{% endif %}
-  {% for row in tl.rows %}<div class="tl-row" data-y="{{ loop.index0 }}">{% if row.lane %}<span class="lane">{{ row.lane }}</span>{% endif %}
+  {% for row in tl.rows %}<div class="tl-row" data-y="{{ loop.index0 }}">{% if row.lane %}<span class="lane">{{ row.lane }}{% if row.cite %}{{ cite(row.cite) }}{% endif %}</span>{% endif %}
     {% for b in row.bars %}<div class="tl-bar{% if b.level %} is-{{ b.level }}{% endif %}{% if b.pop %} has-pop{% endif %}" data-a="{{ b.a }}" data-b="{{ b.b }}"{% if b.pop %} tabindex="0"{% endif %}><span class="t">{{ b.text | safe }}{% if b.small %}<small>{{ b.small | safe }}</small>{% endif %}</span>{% if b.when %}<span class="when">{{ b.when }}</span>{% endif %}{% if b.pop %}{{ popbox(b.pop, b.popTitle or "", b.when or "") }}{% endif %}</div>{% endfor %}
     {% for m in row.marks %}<div class="tl-mark{% if m.pop %} has-pop{% endif %}" data-at="{{ m.at }}"{% if m.pop %} tabindex="0"{% endif %}><span class="t">{{ m.text }}</span>{% if m.pop %}{{ popbox(m.pop, m.popTitle or "", m.when or "") }}{% endif %}</div>{% endfor %}
   </div>{% endfor %}
@@ -118,5 +144,13 @@
 
 {# Closing takeaways: items = [{title, text}] #}
 {% macro takeaways(items) %}
-<div class="takeaways" style="--n:{{ items.length }}">{% for it in items %}<div><div class="n">{{ "0" if loop.index < 10 }}{{ loop.index }}</div><p><b>{{ it.title | safe }}</b> {{ it.text | safe }}</p></div>{% endfor %}</div>
+<div class="takeaways" style="--n:{{ items.length }}">{% for it in items %}<div><div class="n">{{ "0" if loop.index < 10 }}{{ loop.index }}</div><p>{% if it.title %}<b>{{ it.title | safe }}</b> {% endif %}{{ it.text | safe }}</p></div>{% endfor %}</div>
+{% endmacro %}
+
+{# Comparison table: head = [column labels], rows = [{name, sub, cells: [html]}]. Wrap a cell in <i> to mark it as an expectation, not a result. #}
+{% macro matrix(head, rows, note="") %}
+<div class="matrix-wrap"><table class="matrix">
+  <thead><tr><th></th>{% for h in head %}<th>{{ h | safe }}</th>{% endfor %}</tr></thead>
+  <tbody>{% for r in rows %}<tr><th scope="row">{{ r.name | safe }}{% if r.sub %}<small>{{ r.sub | safe }}</small>{% endif %}</th>{% for c in r.cells %}<td>{{ c | safe }}</td>{% endfor %}</tr>{% endfor %}</tbody>
+</table>{% if note %}<p class="matrix-note">{{ note | safe }}</p>{% endif %}</div>
 {% endmacro %}

@@ -29,9 +29,12 @@ b,strong{font-weight:600;color:var(--ink)}
 /* ---------- canvas ---------- */
 .deck-viewport{position:fixed;inset:0;overflow:hidden;background:var(--bg)}
 .deck{width:1600px;height:900px;position:absolute;left:50%;top:50%;transform-origin:center center;transform:translate(-50%,-50%);overflow:hidden;background:var(--bg)}
+/* slides move horizontally: later slides wait on the right, earlier ones on the left */
 .slide{position:absolute;inset:0;padding:var(--pad-top) var(--pad-x) var(--pad-bottom);display:flex;flex-direction:column;
-  opacity:0;visibility:hidden;transition:opacity .45s ease,visibility .45s}
-.slide.is-active{opacity:1;visibility:visible}
+  opacity:0;visibility:hidden;transform:translateX(100%);
+  transition:transform .6s cubic-bezier(.65,0,.25,1),opacity .6s ease,visibility .6s}
+.slide.is-before{transform:translateX(-100%)}
+.slide.is-active{opacity:1;visibility:visible;transform:none}
 
 /* ---------- slide header ---------- */
 .slide-head{max-width:calc(1600px - 2*var(--pad-x) - var(--cam-w) - 24px);min-height:150px}
@@ -53,11 +56,47 @@ body:not(.is-fluid) .lede{white-space:nowrap}
 .dots button{width:8px;height:8px;border:0;padding:0;border-radius:50%;background:var(--border);transition:all .3s;cursor:pointer}
 .dots button.is-on{background:var(--accent);width:28px;border-radius:4px}
 
+/* ---------- matrix: comparison table ---------- */
+.matrix-wrap{min-width:0;padding-top:18px}   /* clears the webcam area when the table sits top right */
+.matrix{width:100%;border-collapse:collapse;table-layout:fixed}
+.matrix th,.matrix td{text-align:left;vertical-align:top;padding:14px 18px 14px 0;border-bottom:1px solid var(--border)}
+.matrix thead th{font:600 13px/1.2 var(--head);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);border-bottom:1px solid var(--ink);padding-top:0}
+.matrix thead th:first-child{width:21%}
+.matrix tbody th{font:600 20px/1.25 var(--head);color:var(--ink)}
+.matrix tbody th small{display:block;font:400 13.5px/1.3 var(--head);color:var(--muted);margin-top:3px}
+.matrix td{font:400 20px/1.4 var(--serif);color:var(--ink2)}
+.matrix td i{color:var(--muted)}
+.matrix-note{font:400 15px/1.45 var(--head)!important;color:var(--muted)!important;margin-top:10px}
+
+/* ---------- intervals (success rate + 95 % CI per arm) ---------- */
+.ivals{display:flex;flex-direction:column;gap:14px}
+.ivals-legend{font:500 15px/1 var(--head);color:var(--muted);display:flex;align-items:center;gap:8px}
+.ivals-legend .dot{width:12px;height:12px;border-radius:50%;border:2px solid var(--ink);background:var(--bg,#fff)}
+.ivals-legend .dot.is-b{margin-left:14px;background:var(--accent);border-color:var(--accent)}
+.ivals-row{display:grid;grid-template-columns:230px 1fr;gap:18px;align-items:center;border-bottom:1px solid var(--border);padding-bottom:12px}
+.ivals-row .name{font:600 17px/1.25 var(--head);color:var(--ink)}
+.ivals-row .name span{display:block;font-weight:400;font-size:14px;color:var(--muted);margin-top:3px}
+.ivals-track{position:relative;height:44px;margin-right:64px;background:linear-gradient(90deg,var(--border) 1px,transparent 1px) 0 0/25% 100%}
+.ival{position:absolute;left:0;right:0;height:22px;top:0}
+.ival.is-b{top:22px}
+.ival .ci{position:absolute;top:10px;height:2px;left:var(--lo);width:calc(var(--hi) - var(--lo));background:var(--ink)}
+.ival .pt{position:absolute;top:4px;left:var(--p);width:14px;height:14px;margin-left:-7px;border-radius:50%;border:2px solid var(--ink);background:var(--bg,#fff)}
+.ival.is-b .ci{background:var(--accent)}
+.ival.is-b .pt{background:var(--accent);border-color:var(--accent)}
+.ival b{position:absolute;top:2px;left:calc(var(--hi) + 8px);font:600 14px/1 var(--head);color:var(--ink2);white-space:nowrap}
+.ivals-axis{position:relative;height:18px;margin:0 64px 0 248px;font:500 13px/1 var(--head);color:var(--muted)}
+.ivals-axis span{position:absolute;transform:translateX(-50%)}
+.ivals .note{font-size:15px;color:var(--muted)}
+
 /* ---------- stages: a horizontal track inside each slide ---------- */
 .stages{position:relative;flex:1;overflow:hidden;margin-top:10px;min-height:0}
 .track{display:flex;height:100%;transition:transform .6s cubic-bezier(.65,0,.25,1)}
+.track.is-vertical{flex-direction:column}   /* default: stages move up/down on the canvas; slide(axis="x") keeps them sideways */
 .stage{flex:0 0 100%;height:100%;display:flex;flex-direction:column;padding-right:4px;min-height:0}
 .stage-body{flex:1;min-height:0}
+/* a heading above, or a note below, a full-height block: the block takes the remaining height */
+.stage-body:has(> h2, > .cols + p){display:flex;flex-direction:column}
+.stage-body:has(> h2, > .cols + p) > :is(.cols,.ladder){flex:1;min-height:0;height:auto}
 
 /* reveal mode: one stage, elements with data-step light up in order */
 [data-step]{transition:opacity .4s,border-color .4s}
@@ -95,6 +134,10 @@ sup.cite a{text-decoration:none}
 .points li{padding-left:22px;position:relative}
 .points li::before{content:"";position:absolute;left:0;top:.62em;width:8px;height:2px;background:var(--accent)}
 .points .lbl{display:block;font:600 15px/1.2 var(--head);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.points li:has(> .lbl)::before{top:8px}
+.points .row{display:block;margin-top:8px;font-size:20px;line-height:1.35;padding-left:1.4em;text-indent:-1.4em}
+.points .row b{font-weight:600;color:var(--ink)}
+.points .row.note{font-size:.8em;color:var(--muted)}
 
 /* ---------- statement ---------- */
 .statement{font:400 var(--fs,38px)/1.35 var(--serif)!important;letter-spacing:-.01em;color:var(--ink)!important;max-width:1250px}
@@ -118,6 +161,10 @@ sup.cite a{text-decoration:none}
 .card{border-top:2px solid var(--ink);padding-top:18px}
 .card .lbl{font:600 14px/1 var(--head);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
 .card h3{margin:12px 0 10px;font-size:26px!important}
+.cards.is-compact{gap:26px 34px}
+.cards.is-compact .card{padding-top:12px}
+.cards.is-compact h3{font-size:21px!important;margin:8px 0 6px}
+.cards.is-compact p{font-size:21px;line-height:1.45;margin-top:8px}
 
 /* ---------- ladder (Q → test → finding) ---------- */
 .ladder{display:grid;grid-template-columns:repeat(var(--n,3),1fr);gap:36px;height:100%}
@@ -237,6 +284,7 @@ body.is-fluid .slide h1.is-display{font-size:clamp(44px,13vw,72px)}
 body.is-fluid .lede{font-size:16px;margin-top:8px}
 body.is-fluid .dots{margin-top:14px}
 body.is-fluid .stages{margin-top:14px}
+body.is-fluid .track.is-vertical{flex-direction:row}
 body.is-fluid .stage{overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding-bottom:12px}
 body.is-fluid .stage-body{flex:none}
 body.is-fluid .slide p,body.is-fluid .slide li{font-size:16.5px}
@@ -273,6 +321,10 @@ body.is-fluid .takeaways p{font-size:16.5px!important;margin-top:6px}
 body.is-fluid .contact{flex-direction:column;gap:10px;margin-top:26px;font-size:17px}
 body.is-fluid .refs{font-size:11.5px;gap:4px 14px}
 body.is-fluid .deck-help,body.is-fluid .cam-guide{display:none!important}
+body.is-fluid .matrix-wrap{overflow-x:auto}
+body.is-fluid .matrix{min-width:620px}
+body.is-fluid .matrix td{font-size:14.5px}
+body.is-fluid .matrix tbody th{font-size:15px}
 body.is-fluid .deck-count{left:16px;bottom:18px;font-size:12px}
 body.is-fluid .deck-nav{top:auto;bottom:4px;transform:none;opacity:.75;height:44px;font-size:26px}
 body.is-fluid .deck-nav.is-prev{left:auto;right:52px}

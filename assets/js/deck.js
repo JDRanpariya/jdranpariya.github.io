@@ -89,8 +89,8 @@
 
   function render() {
     var sl = slides[S], tr = track(S);
-    slides.forEach(function (s, i) { s.classList.toggle("is-active", i === S); s.setAttribute("aria-hidden", i === S ? "false" : "true"); });
-    if (tr && !isReveal(S)) tr.style.transform = "translateX(" + (-T * 100) + "%)";
+    slides.forEach(function (s, i) { s.classList.toggle("is-active", i === S); s.classList.toggle("is-before", i < S); s.setAttribute("aria-hidden", i === S ? "false" : "true"); });
+    if (tr && !isReveal(S)) tr.style.transform = tr.classList.contains("is-vertical") && !fluid() ? "translateY(" + (-T * 100) + "%)" : "translateX(" + (-T * 100) + "%)";
     if (tr) {
       [].forEach.call(tr.children, function (st, k) { st.classList.toggle("is-on", isReveal(S) || k === T); });
       $$(tr, "[data-step]").forEach(function (e) { e.classList.toggle("is-lit", +e.dataset.step <= T); });
