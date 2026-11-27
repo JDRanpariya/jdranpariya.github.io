@@ -8,26 +8,30 @@ expiresLabel: "26 January 2027"
 media: /assets/decks/cls-research-video
 
 references:
-  - id: boa
-    text: "Ranpariya et al., A Ball-on-Arc Benchmark: Classical and Learning-Based Control on Realistic Deployment Hardware, under review, 2026"
-    short: "Ball-on-Arc Benchmark, 2026"
-    url: https://ball-on-arc.pages.dev
+  - id: codex
+    text: "Other subjects of my self-learning interest are listed here (jdranpariya.com/odysseys/the-codex-of-understanding)"
+    url: https://jdranpariya.com/odysseys/the-codex-of-understanding/
   - id: snn
     text: "Ranpariya, Modeling Motor Neuron Sequences in Drosophila Larvae Using Spiking Neural Networks, project report, ANKI Lab, FAU 2025"
     short: "SNN project report, 2025"
     url: https://docs.google.com/document/d/1z3ivsrX41hUaR-CeFFP5zFJd_E831TRwH6rKsDqadsY/edit?tab=t.0
+  - id: koopman
+    text: "Ranpariya, Koopman Operator and Data-Driven Methods for Nonlinear Molecular Communication Transmitters, slides, IDC, FAU 2025"
+    short: "Koopman slides, 2025"
+    url: https://docs.google.com/presentation/d/1HagMSsiwo0Y1rkauaQeHVGHdlaOralT8ievds7UDYnE/edit
+  - id: smolvla
+    text: "Shukor et al., SmolVLA: A Vision-Language-Action Model for Affordable and Efficient Robotics, arXiv:2506.01844, 2025"
+    short: "SmolVLA, 2025"
+    url: https://arxiv.org/abs/2506.01844
   - id: thesis
     text: "Ranpariya, Learning Contact Representations from Zero-Cost Proprioceptive Effort Signals for Contact-Rich Visuomotor Imitation Learning, M.Sc. thesis, FAU 2026"
     short: "M.Sc. thesis, 2026"
     url: https://contact-from-current.pages.dev
     extra: { text: "project page", url: "https://jdranpariya.com/projects/multimodal-imitation-learning/" }
-  - id: smolvla
-    text: "Shukor et al., SmolVLA: A Vision-Language-Action Model for Affordable and Efficient Robotics, arXiv:2506.01844, 2025"
-    short: "SmolVLA, 2025"
-    url: https://arxiv.org/abs/2506.01844
-  - id: codex
-    text: "Other subjects of my self-learning interest are listed here (jdranpariya.com/odysseys/the-codex-of-understanding)"
-    url: https://jdranpariya.com/odysseys/the-codex-of-understanding/
+  - id: boa
+    text: "Ranpariya et al., A Ball-on-Arc Benchmark: Classical and Learning-Based Control on Realistic Deployment Hardware, under review, 2026"
+    short: "Ball-on-Arc Benchmark, 2026"
+    url: https://ball-on-arc.pages.dev
   - id: plants
     text: "Gagliano, Renton, Depczynski and Mancuso, Experience teaches plants to learn faster and forget slower in environments where it matters, Oecologia, 2014"
     short: "Plants learn faster and forget slower, 2014"
@@ -116,8 +120,8 @@ career:
       bars:
         - a: 2024.83
           b: 2025.42
-          level: hi
           text: "Spiking neural network model, <em>Drosophila</em> larva escape"
+          cite: snn
           small: "ANKI Lab, FAU"
           when: "Nov 2024 – May 2025"
           popTitle: "Topics"
@@ -131,6 +135,7 @@ career:
         - a: 2024.92
           b: 2025.58
           text: "Koopman models, molecular communication"
+          cite: koopman
           small: "IDC, FAU"
           when: "Dec 2024 – Jul 2025"
           popTitle: "Topics"
@@ -185,7 +190,7 @@ results:
 
 {# ========== 1 · Intro ========== #}
 {% call slide(kicker="CLS 2027 · Research video", title="Jaydeepkumar (Jay) Ranpariya", lede="M.Sc. Artificial Intelligence, FAU Erlangen-Nürnberg · robotics research at Fraunhofer IIS") %}
-  {% call stage(cites=["codex"]) %}{{ timeline(career) }}{% endcall %}
+  {% call stage(cites=["codex", "snn", "koopman"], short=true) %}{{ timeline(career) }}{% endcall %}
 {% endcall %}
 
 {# ========== 2 · The big problem (5 stages) ========== #}
@@ -326,7 +331,7 @@ results:
 
 {# ========== 7 · Thank you ========== #}
 {% call slide(kicker="Summary", title="Thank you", lede="to the CLS selection committee for your time.", display=true) %}
-  {% call stage(cites=["boa", "snn", "thesis", "smolvla", "plants", "levin"], short=true) %}
+  {% call stage(cites=["snn", "koopman", "smolvla", "thesis", "boa", "plants", "levin"], short=true) %}
     {{ takeaways([
       { text: "I bring experience in dealing with dynamical non-linear systems, hardware, data collection, simulation, training and deployment on real robots." },
       { text: "I believe closing the feedback loop with real-world evals is a straightforward way to make real progress in the field of embodied AI." },

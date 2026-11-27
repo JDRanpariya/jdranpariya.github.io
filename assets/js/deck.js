@@ -36,7 +36,10 @@
       }
       var d = tl.dataset, L = +d.label || 130, W = (+d.width || 1408) - L - 20, a = +d.start, b = +d.end;
       function x(t) { return L + (t - a) / (b - a) * W; }
-      rows.forEach(function (r) { r.style.top = (+d.top || 40) + (+r.dataset.y) * (+d.gap || 72) + "px"; });
+      // shrink the row gap when footnotes leave less height, so the last row stays above the axis
+      var top = +d.top || 40, gap = +d.gap || 72, last = Math.max.apply(null, rows.map(function (r) { return +r.dataset.y; }));
+      if (last > 0) gap = Math.min(gap, (tl.clientHeight - top - 58 - 34) / last);
+      rows.forEach(function (r) { r.style.top = top + (+r.dataset.y) * gap + "px"; });
       bars.forEach(function (el) { el.style.left = x(+el.dataset.a) + "px"; el.style.width = x(+el.dataset.b) - x(+el.dataset.a) + "px"; });
       marks.forEach(function (el) { el.style.left = x(+el.dataset.at) + "px"; });
       if (axis && !axis.childElementCount) {
