@@ -28,7 +28,7 @@ b,strong{font-weight:600;color:var(--ink)}
 
 /* ---------- canvas ---------- */
 .deck-viewport{position:fixed;inset:0;overflow:hidden;background:var(--bg)}
-.deck{width:1600px;height:900px;position:absolute;left:50%;top:50%;transform-origin:center center;transform:translate(-50%,-50%);overflow:hidden;background:var(--bg)}
+.deck{width:1600px;height:900px;position:absolute;left:50%;top:50%;transform-origin:center center;transform:translate(-50%,-50%);overflow:hidden;overflow:clip;background:var(--bg)}
 /* slides move horizontally: later slides wait on the right, earlier ones on the left */
 .slide{position:absolute;inset:0;padding:var(--pad-top) var(--pad-x) var(--pad-bottom);display:flex;flex-direction:column;
   opacity:0;visibility:hidden;transform:translateX(100%);
@@ -89,7 +89,7 @@ body:not(.is-fluid) .lede{white-space:nowrap}
 .ivals .note{font-size:15px;color:var(--muted)}
 
 /* ---------- stages: a horizontal track inside each slide ---------- */
-.stages{position:relative;flex:1;overflow:hidden;margin-top:10px;min-height:0}
+.stages{position:relative;flex:1;overflow:hidden;overflow:clip;margin-top:10px;min-height:0}
 .track{display:flex;height:100%;transition:transform .6s cubic-bezier(.65,0,.25,1)}
 .track.is-vertical{flex-direction:column}   /* default: stages move up/down on the canvas; slide(axis="x") keeps them sideways */
 .stage{flex:0 0 100%;height:100%;display:flex;flex-direction:column;padding-right:4px;min-height:0}
@@ -269,6 +269,10 @@ body.is-expired .deck-expired{display:grid}
 .pop .pi{display:block;position:relative;padding-left:14px;font:400 15.5px/1.4 var(--head);color:var(--ink2)}
 .pop .pi::before{content:"";position:absolute;left:0;top:.65em;width:6px;height:1.5px;background:var(--accent)}
 .tl-bar.has-pop:hover .t,.tl-bar.has-pop:focus .t{color:var(--accent)}
+.pop.is-figure{width:700px;padding:14px 16px}
+.pop-svg{display:block;width:100%;height:auto}
+.pop-img{display:block;width:100%;height:auto;border-radius:4px}
+.pop-cap{display:block;font:400 13.5px/1.4 var(--head);color:var(--muted);margin-top:8px}
 
 /* ==========================================================================
    Fluid layout — phones, portrait tablets, narrow windows (deck.js adds .is-fluid)

@@ -1,0 +1,110 @@
+<svg class="pop-svg snn-net" viewBox="0 0 820 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Animated spiking network: activity travels from sensory neurons through Basins, interneurons, premotor and motor neurons, and the muscles should contract in a delayed sequence">
+<style>
+.snn-net .n{fill:#fff;stroke:#121212;stroke-width:1.5;animation:snnFlash 4.0s infinite}
+.snn-net .m{fill:#f3dcd6;transform-box:fill-box;transform-origin:center;animation:snnContract 4.0s infinite}
+.snn-net .tick{stroke:#b8321c;stroke-width:2;opacity:.12;animation:snnTick 4.0s infinite}
+@keyframes snnFlash{0%{fill:#fff}3%{fill:#b8321c}12%{fill:#fff}100%{fill:#fff}}
+@keyframes snnContract{0%{transform:scaleX(1);fill:#f3dcd6}4%{transform:scaleX(.5);fill:#b8321c}16%{transform:scaleX(1);fill:#f3dcd6}100%{transform:scaleX(1);fill:#f3dcd6}}
+@keyframes snnTick{0%{opacity:.12}2%{opacity:1}55%{opacity:1}62%{opacity:.12}100%{opacity:.12}}
+@media (prefers-reduced-motion:reduce){.snn-net *{animation:none!important}.snn-net .spk{display:none}}
+</style>
+<defs><marker id="snn-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L9,5 L0,9z" fill="#686764"/></marker></defs>
+<g font-family="Figtree, Avenir, system-ui, sans-serif">
+<path id="snn-e0" d="M64,150 L154,150" stroke="#cfcfcb" stroke-width="1.8" fill="none" marker-end="url(#snn-ar)"/>
+<path id="snn-e1" d="M184,150 L274,150" stroke="#cfcfcb" stroke-width="1.8" fill="none" marker-end="url(#snn-ar)"/>
+<path id="snn-e2" d="M304,150 L394,150" stroke="#cfcfcb" stroke-width="1.8" fill="none" marker-end="url(#snn-ar)"/>
+<path id="snn-e3" d="M424,150 L514,150" stroke="#cfcfcb" stroke-width="1.8" fill="none" marker-end="url(#snn-ar)"/>
+<path id="snn-e4" d="M544,150 L634,150" stroke="#cfcfcb" stroke-width="1.8" fill="none" marker-end="url(#snn-ar)"/>
+<path id="snn-s0" d="M58,88 Q170,38 282,86" stroke="#cfcfcb" stroke-width="1.8" fill="none" marker-end="url(#snn-ar)"/>
+<path id="snn-s1" d="M298,214 Q410,264 522,216" stroke="#cfcfcb" stroke-width="1.8" fill="none" marker-end="url(#snn-ar)"/>
+<circle class="spk" r="4" fill="#b8321c" opacity="0"><animateMotion dur="4.0s" begin="0.20s" repeatCount="indefinite" keyPoints="0;1;1" keyTimes="0;0.100;1" calcMode="linear"><mpath href="#snn-e0"/></animateMotion><animate attributeName="opacity" dur="4.0s" begin="0.20s" repeatCount="indefinite" values="1;1;0;0" keyTimes="0;0.100;0.105;1"/></circle>
+<circle class="spk" r="4" fill="#b8321c" opacity="0"><animateMotion dur="4.0s" begin="0.62s" repeatCount="indefinite" keyPoints="0;1;1" keyTimes="0;0.100;1" calcMode="linear"><mpath href="#snn-e1"/></animateMotion><animate attributeName="opacity" dur="4.0s" begin="0.62s" repeatCount="indefinite" values="1;1;0;0" keyTimes="0;0.100;0.105;1"/></circle>
+<circle class="spk" r="4" fill="#b8321c" opacity="0"><animateMotion dur="4.0s" begin="1.04s" repeatCount="indefinite" keyPoints="0;1;1" keyTimes="0;0.100;1" calcMode="linear"><mpath href="#snn-e2"/></animateMotion><animate attributeName="opacity" dur="4.0s" begin="1.04s" repeatCount="indefinite" values="1;1;0;0" keyTimes="0;0.100;0.105;1"/></circle>
+<circle class="spk" r="4" fill="#b8321c" opacity="0"><animateMotion dur="4.0s" begin="1.46s" repeatCount="indefinite" keyPoints="0;1;1" keyTimes="0;0.100;1" calcMode="linear"><mpath href="#snn-e3"/></animateMotion><animate attributeName="opacity" dur="4.0s" begin="1.46s" repeatCount="indefinite" values="1;1;0;0" keyTimes="0;0.100;0.105;1"/></circle>
+<circle class="spk" r="4" fill="#b8321c" opacity="0"><animateMotion dur="4.0s" begin="1.88s" repeatCount="indefinite" keyPoints="0;1;1" keyTimes="0;0.100;1" calcMode="linear"><mpath href="#snn-e4"/></animateMotion><animate attributeName="opacity" dur="4.0s" begin="1.88s" repeatCount="indefinite" values="1;1;0;0" keyTimes="0;0.100;0.105;1"/></circle>
+<circle class="spk" r="4" fill="#b8321c" opacity="0"><animateMotion dur="4.0s" begin="0.20s" repeatCount="indefinite" keyPoints="0;1;1" keyTimes="0;0.100;1" calcMode="linear"><mpath href="#snn-s0"/></animateMotion><animate attributeName="opacity" dur="4.0s" begin="0.20s" repeatCount="indefinite" values="1;1;0;0" keyTimes="0;0.100;0.105;1"/></circle>
+<circle class="spk" r="4" fill="#b8321c" opacity="0"><animateMotion dur="4.0s" begin="1.04s" repeatCount="indefinite" keyPoints="0;1;1" keyTimes="0;0.100;1" calcMode="linear"><mpath href="#snn-s1"/></animateMotion><animate attributeName="opacity" dur="4.0s" begin="1.04s" repeatCount="indefinite" values="1;1;0;0" keyTimes="0;0.100;0.105;1"/></circle>
+<circle class="n" cx="50" cy="95" r="7.5" style="animation-delay:0.15s"/>
+<circle class="n" cx="50" cy="117" r="7.5" style="animation-delay:0.18s"/>
+<circle class="n" cx="50" cy="139" r="7.5" style="animation-delay:0.21s"/>
+<circle class="n" cx="50" cy="161" r="7.5" style="animation-delay:0.24s"/>
+<circle class="n" cx="50" cy="183" r="7.5" style="animation-delay:0.27s"/>
+<circle class="n" cx="50" cy="205" r="7.5" style="animation-delay:0.30s"/>
+<text x="50" y="24" text-anchor="middle" font-size="17" font-weight="600" fill="#121212">Sensory</text>
+<text x="50" y="292" text-anchor="middle" font-size="17" font-weight="600" fill="#121212">6</text>
+<text x="50" y="312" text-anchor="middle" font-size="13" fill="#686764">C2–C4da</text>
+<circle class="n" cx="170" cy="117" r="7.5" style="animation-delay:0.57s"/>
+<circle class="n" cx="170" cy="139" r="7.5" style="animation-delay:0.60s"/>
+<circle class="n" cx="170" cy="161" r="7.5" style="animation-delay:0.63s"/>
+<circle class="n" cx="170" cy="183" r="7.5" style="animation-delay:0.66s"/>
+<text x="170" y="24" text-anchor="middle" font-size="17" font-weight="600" fill="#121212">Basins</text>
+<text x="170" y="292" text-anchor="middle" font-size="17" font-weight="600" fill="#121212">4</text>
+<text x="170" y="312" text-anchor="middle" font-size="13" fill="#686764">Basin-2, -4</text>
+<circle class="n" cx="290" cy="95" r="7.5" style="animation-delay:0.99s"/>
+<circle class="n" cx="290" cy="117" r="7.5" style="animation-delay:1.02s"/>
+<circle class="n" cx="290" cy="139" r="7.5" style="animation-delay:1.05s"/>
+<circle class="n" cx="290" cy="161" r="7.5" style="animation-delay:1.08s"/>
+<circle class="n" cx="290" cy="183" r="7.5" style="animation-delay:1.11s"/>
+<circle class="n" cx="290" cy="205" r="7.5" style="animation-delay:1.14s"/>
+<text x="290" y="229" text-anchor="middle" font-size="15" fill="#686764">⋮</text>
+<text x="290" y="24" text-anchor="middle" font-size="17" font-weight="600" fill="#121212">Interneurons</text>
+<text x="290" y="292" text-anchor="middle" font-size="17" font-weight="600" fill="#121212">9</text>
+<text x="290" y="312" text-anchor="middle" font-size="13" fill="#686764">Chair, DnB, …</text>
+<circle class="n" cx="410" cy="95" r="7.5" style="animation-delay:1.41s"/>
+<circle class="n" cx="410" cy="117" r="7.5" style="animation-delay:1.44s"/>
+<circle class="n" cx="410" cy="139" r="7.5" style="animation-delay:1.47s"/>
+<circle class="n" cx="410" cy="161" r="7.5" style="animation-delay:1.50s"/>
+<circle class="n" cx="410" cy="183" r="7.5" style="animation-delay:1.53s"/>
+<circle class="n" cx="410" cy="205" r="7.5" style="animation-delay:1.56s"/>
+<text x="410" y="229" text-anchor="middle" font-size="15" fill="#686764">⋮</text>
+<text x="410" y="24" text-anchor="middle" font-size="17" font-weight="600" fill="#121212">Premotor</text>
+<text x="410" y="292" text-anchor="middle" font-size="17" font-weight="600" fill="#121212">8</text>
+<text x="410" y="312" text-anchor="middle" font-size="13" fill="#686764">A02, A27j</text>
+<circle class="n" cx="530" cy="95" r="7.5" style="animation-delay:1.83s"/>
+<circle class="n" cx="530" cy="117" r="7.5" style="animation-delay:1.86s"/>
+<circle class="n" cx="530" cy="139" r="7.5" style="animation-delay:1.89s"/>
+<circle class="n" cx="530" cy="161" r="7.5" style="animation-delay:1.92s"/>
+<circle class="n" cx="530" cy="183" r="7.5" style="animation-delay:1.95s"/>
+<circle class="n" cx="530" cy="205" r="7.5" style="animation-delay:1.98s"/>
+<text x="530" y="229" text-anchor="middle" font-size="15" fill="#686764">⋮</text>
+<text x="530" y="24" text-anchor="middle" font-size="17" font-weight="600" fill="#121212">Motor neurons</text>
+<text x="530" y="292" text-anchor="middle" font-size="17" font-weight="600" fill="#121212">48</text>
+<text x="530" y="312" text-anchor="middle" font-size="13" fill="#686764">segment A1</text>
+<rect class="m" x="628" y="90" width="44" height="10" rx="5" style="animation-delay:2.25s"/>
+<rect class="m" x="628" y="112" width="44" height="10" rx="5" style="animation-delay:2.41s"/>
+<rect class="m" x="628" y="134" width="44" height="10" rx="5" style="animation-delay:2.57s"/>
+<rect class="m" x="628" y="156" width="44" height="10" rx="5" style="animation-delay:2.73s"/>
+<rect class="m" x="628" y="178" width="44" height="10" rx="5" style="animation-delay:2.89s"/>
+<rect class="m" x="628" y="200" width="44" height="10" rx="5" style="animation-delay:3.05s"/>
+<text x="650" y="229" text-anchor="middle" font-size="15" fill="#686764">⋮</text>
+<text x="650" y="24" text-anchor="middle" font-size="17" font-weight="600" fill="#121212">Muscles</text>
+<text x="650" y="292" text-anchor="middle" font-size="17" font-weight="600" fill="#121212">29</text>
+<text x="650" y="312" text-anchor="middle" font-size="13" fill="#686764">body wall</text>
+<text x="760" y="24" text-anchor="middle" font-size="17" font-weight="600" fill="#b8321c">Target</text>
+<line x1="706" y1="95" x2="814" y2="95" stroke="#ecebe8" stroke-width="1"/>
+<line class="tick" x1="710" y1="88" x2="710" y2="102" style="animation-delay:2.25s"/>
+<line class="tick" x1="716" y1="88" x2="716" y2="102" style="animation-delay:2.30s"/>
+<line class="tick" x1="722" y1="88" x2="722" y2="102" style="animation-delay:2.35s"/>
+<line x1="706" y1="117" x2="814" y2="117" stroke="#ecebe8" stroke-width="1"/>
+<line class="tick" x1="725" y1="110" x2="725" y2="124" style="animation-delay:2.41s"/>
+<line class="tick" x1="731" y1="110" x2="731" y2="124" style="animation-delay:2.46s"/>
+<line class="tick" x1="737" y1="110" x2="737" y2="124" style="animation-delay:2.51s"/>
+<line x1="706" y1="139" x2="814" y2="139" stroke="#ecebe8" stroke-width="1"/>
+<line class="tick" x1="740" y1="132" x2="740" y2="146" style="animation-delay:2.57s"/>
+<line class="tick" x1="746" y1="132" x2="746" y2="146" style="animation-delay:2.62s"/>
+<line class="tick" x1="752" y1="132" x2="752" y2="146" style="animation-delay:2.67s"/>
+<line x1="706" y1="161" x2="814" y2="161" stroke="#ecebe8" stroke-width="1"/>
+<line class="tick" x1="755" y1="154" x2="755" y2="168" style="animation-delay:2.73s"/>
+<line class="tick" x1="761" y1="154" x2="761" y2="168" style="animation-delay:2.78s"/>
+<line class="tick" x1="767" y1="154" x2="767" y2="168" style="animation-delay:2.83s"/>
+<line x1="706" y1="183" x2="814" y2="183" stroke="#ecebe8" stroke-width="1"/>
+<line class="tick" x1="770" y1="176" x2="770" y2="190" style="animation-delay:2.89s"/>
+<line class="tick" x1="776" y1="176" x2="776" y2="190" style="animation-delay:2.94s"/>
+<line class="tick" x1="782" y1="176" x2="782" y2="190" style="animation-delay:2.99s"/>
+<line x1="706" y1="205" x2="814" y2="205" stroke="#ecebe8" stroke-width="1"/>
+<line class="tick" x1="785" y1="198" x2="785" y2="212" style="animation-delay:3.05s"/>
+<line class="tick" x1="791" y1="198" x2="791" y2="212" style="animation-delay:3.10s"/>
+<line class="tick" x1="797" y1="198" x2="797" y2="212" style="animation-delay:3.15s"/>
+<text x="760" y="292" text-anchor="middle" font-size="17" font-weight="600" fill="#b8321c">sequence</text>
+<text x="760" y="312" text-anchor="middle" font-size="13" fill="#686764">with delays</text>
+</g></svg>

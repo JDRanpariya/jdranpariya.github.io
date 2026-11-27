@@ -128,14 +128,15 @@
 
 {# Gantt timeline (linear axis; dates are decimal years).
    tl = {start, end, ticks: "2019,2020,…", legend?: [{label, level}],
-         rows: [{lane?, cite?, bars: [{a, b, text, small?, level?: "hi"|"mid", when?, popTitle?, pop?: [..]}],
+         rows: [{lane?, cite?, bars: [{a, b, text, cite?, small?, level?: "hi"|"mid", when?, popTitle?, pop?: [..],
+                 popFigure?: "path under _includes (SVG or HTML) shown on hover instead of the pop list"}],
                  marks?: [{at, text, when?, pop?: [..]}]}]}
    On narrow screens the timeline becomes a dated list (deck.css, .is-fluid). #}
 {% macro timeline(tl) %}
 <div class="timeline" data-start="{{ tl.start }}" data-end="{{ tl.end }}" data-ticks="{{ tl.ticks }}">
   {% if tl.legend %}<div class="legend">{% for l in tl.legend %}<span><i class="is-{{ l.level }}"></i>{{ l.label }}</span>{% endfor %}</div>{% endif %}
   {% for row in tl.rows %}<div class="tl-row" data-y="{{ loop.index0 }}">{% if row.lane %}<span class="lane">{{ row.lane }}{% if row.cite %}{{ cite(row.cite) }}{% endif %}</span>{% endif %}
-    {% for b in row.bars %}<div class="tl-bar{% if b.level %} is-{{ b.level }}{% endif %}{% if b.pop %} has-pop{% endif %}" data-a="{{ b.a }}" data-b="{{ b.b }}"{% if b.pop %} tabindex="0"{% endif %}><span class="t">{{ b.text | safe }}{% if b.cite %}{{ cite(b.cite) }}{% endif %}{% if b.small %}<small>{{ b.small | safe }}</small>{% endif %}</span>{% if b.when %}<span class="when">{{ b.when }}</span>{% endif %}{% if b.pop %}{{ popbox(b.pop, b.popTitle or "", b.when or "") }}{% endif %}</div>{% endfor %}
+    {% for b in row.bars %}<div class="tl-bar{% if b.level %} is-{{ b.level }}{% endif %}{% if b.pop or b.popFigure %} has-pop{% endif %}" data-a="{{ b.a }}" data-b="{{ b.b }}"{% if b.pop or b.popFigure %} tabindex="0"{% endif %}><span class="t">{{ b.text | safe }}{% if b.cite %}{{ cite(b.cite) }}{% endif %}{% if b.small %}<small>{{ b.small | safe }}</small>{% endif %}</span>{% if b.when %}<span class="when">{{ b.when }}</span>{% endif %}{% if b.popFigure %}<span class="pop is-figure" role="tooltip">{% include b.popFigure %}</span>{% elif b.pop %}{{ popbox(b.pop, b.popTitle or "", b.when or "") }}{% endif %}</div>{% endfor %}
     {% for m in row.marks %}<div class="tl-mark{% if m.pop %} has-pop{% endif %}" data-at="{{ m.at }}"{% if m.pop %} tabindex="0"{% endif %}><span class="t">{{ m.text }}</span>{% if m.pop %}{{ popbox(m.pop, m.popTitle or "", m.when or "") }}{% endif %}</div>{% endfor %}
   </div>{% endfor %}
   <div class="tl-axis" aria-hidden="true"></div>

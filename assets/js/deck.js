@@ -60,6 +60,16 @@
     var pop = el.querySelector(":scope > .pop"); if (!pop || fluid()) return;
     pop.classList.remove("is-left", "is-up");
     var box = (el.closest(".stages") || deck).getBoundingClientRect(), r = pop.getBoundingClientRect();
+    if (pop.classList.contains("is-figure")) {
+      // figures open to the left of the bar's label, centred on the bar and kept inside the stage
+      var er = el.getBoundingClientRect(), k = er.width / (el.offsetWidth || 1) || 1, t = el.querySelector(".t");
+      var from = Math.min(er.left, t ? t.getBoundingClientRect().left : er.left);
+      var w = pop.offsetWidth, h = pop.offsetHeight;
+      var left = Math.max((box.left - er.left) / k + 4, (from - er.left) / k - 24 - w);
+      var top = Math.max((box.top - er.top) / k + 4, Math.min(-h / 2, (box.bottom - er.top) / k - 4 - h));
+      pop.style.left = left + "px"; pop.style.top = top + "px";
+      return;
+    }
     if (r.right > box.right - 4) pop.classList.add("is-left");
     if (r.bottom > box.bottom - 4) pop.classList.add("is-up");
   }
