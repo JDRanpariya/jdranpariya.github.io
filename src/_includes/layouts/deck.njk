@@ -10,7 +10,7 @@
 <meta name="description" content="{{ description }}">
 <link rel="preload" href="/assets/fonts/figtree-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/source-serif-4-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/css/deck.css">
+<link rel="stylesheet" href="/assets/css/deck.css?v={{ deckBuild }}">
 </head>
 <body{% if expires %} data-expires="{{ expires }}"{% endif %}>
 {% if expires %}
@@ -30,6 +30,6 @@
 <button type="button" class="deck-nav is-prev" aria-label="Previous">‹</button>
 <button type="button" class="deck-nav is-next" aria-label="Next">›</button>
 <div class="deck-progress" aria-hidden="true"></div>
-<script src="/assets/js/deck.js" defer></script>
+<script src="/assets/js/deck.js?v={{ deckBuild }}" defer></script>
 </body>
 </html>
