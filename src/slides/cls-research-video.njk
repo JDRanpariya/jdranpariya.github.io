@@ -32,6 +32,9 @@ references:
     text: "Ranpariya et al., A Ball-on-Arc Benchmark: Classical and Learning-Based Control on Realistic Deployment Hardware, under review, 2026"
     short: "Ball-on-Arc Benchmark, 2026"
     url: https://ball-on-arc.pages.dev
+  - id: boapdf
+    text: "paper"
+    url: https://research.jdranpariya.com/publications/ball-on-arc-arxiv.pdf
   - id: plants
     text: "Gagliano, Renton, Depczynski and Mancuso, Experience teaches plants to learn faster and forget slower in environments where it matters, Oecologia, 2014"
     short: "Plants learn faster and forget slower, 2014"
@@ -205,7 +208,7 @@ results:
     </div>
   {% endcall %}
 
-  {% call stage(cites=["boa"]) %}
+  {% call stage(cites=["boa", "boapdf"]) %}
     <div class="cols cols-media" style="grid-template-columns:1fr 1fr;align-items:start;margin-top:16px">
       <div>
         {{ video(media + "/arc-mppi-fast-settle.mp4", caption="<b>World model + MPPI</b> · fast settle", tag="hardware", tagKind="ok", height=310) }}
@@ -213,7 +216,7 @@ results:
         <div class="points"><div>
           <span class="row"><b>Classical:</b> PD, LQR, sliding-mode, MPC, NMPC</span>
           <span class="row"><b>RL:</b> PPO, TRPO, SAC, TD3, TQC, trained in simulation</span>
-          <span class="row"><b>Data-driven:</b> MPPI and PPO in a learned world model, offline IQL{{ cite("boa") }}</span>
+          <span class="row"><b>Data-driven:</b> MPPI and PPO in a learned world model, offline IQL{{ cite("boa") }}<sup class="cite">,</sup>{{ cite("boapdf") }}</span>
         </div></div>
         </div>
       </div>
