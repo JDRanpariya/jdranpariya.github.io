@@ -104,7 +104,7 @@ body:not(.is-fluid) .lede{white-space:nowrap}
 .track.is-reveal [data-step].is-lit{opacity:1}
 
 /* ---------- citations ---------- */
-sup.cite{font:600 .55em/0 var(--head);color:var(--accent);margin-left:2px;vertical-align:super}
+sup.cite{font:600 max(.75em, 13px)/0 var(--head);color:var(--accent);margin-left:2px;vertical-align:super}
 sup.cite a{text-decoration:none}
 .refs{border-top:1px solid var(--border);padding-top:10px;margin-top:14px;font:400 13.5px/1.45 var(--head);color:var(--muted);display:flex;flex-wrap:wrap;gap:4px 22px}
 .refs a{color:var(--muted);text-decoration:none;border-bottom:1px solid var(--border)}
