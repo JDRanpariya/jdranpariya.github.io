@@ -115,3 +115,22 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v5
+
+  notify:
+    name: Email subscribers about new writings
+    needs: deploy
+    # always() for the same reason as deploy above.
+    if: always() && needs.deploy.result == 'success'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Email new writings
+        # Only emails writings that were never emailed. See the script for the rules.
+        run: |
+          if [[ -z "$BUTTONDOWN_API_KEY" ]]; then
+            echo "BUTTONDOWN_API_KEY is not set, skipping."
+          else
+            node scripts/notify-subscribers.mjs --send
+          fi
+        env:
+          BUTTONDOWN_API_KEY: ${{ secrets.BUTTONDOWN_API_KEY }}
