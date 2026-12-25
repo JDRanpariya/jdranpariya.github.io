@@ -1580,6 +1580,9 @@ details:not([open]) > .toc-toggle svg {
 .archive-details[open] > summary::before {
   transform: rotate(90deg);
 }
+.archive-link[aria-current="page"] {
+  color: var(--color-accent);
+}
 
 .toc-content {
   overflow-y: auto;
