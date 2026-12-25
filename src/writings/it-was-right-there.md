@@ -1,7 +1,7 @@
 ---
 title: "it was right there"
 published: 2026-12-23
-lastUpdated: 2026-12-23
+lastUpdated: 2026-12-25
 tags: [life, ideas]
 status: "published"
 section: "writings"
@@ -19,7 +19,7 @@ By sheer luck, habit or coincidence, my hand reached one of my ears. I felt the 
 
 It's insane that while it was lying on my ear, I wasn't able to feel it at all (my body got too familiar with the sensation, the pen felt like a natural extension of my body), and not being able to see it visually made it non-existent. But it was right there. I lost the ability to recognise it until I sensed it through my hands. This is what a world without senses can feel like.
 
-This experience makes me think that this is exactly what happens in our minds. We don't realise things which are too familiar to us and which we have embodied too well. For 2 years planning felt like making progress, but I wasn't actually doing anything. There is no way to look at it or analyse it until we interact with it.
+This experience makes me think that this is exactly what happens in our minds. We don't realise things which are too familiar to us and which we have embodied too well. There is no way to look at it or analyse it until we interact with it.
 
 [^1]: Our brains want to find stories and fill in the gaps in our understanding, badly!
 
