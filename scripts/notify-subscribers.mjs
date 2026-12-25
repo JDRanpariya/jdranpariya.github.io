@@ -66,12 +66,12 @@ export function emailFromPage(html, url) {
 }
 
 export async function notify({ slugs, send, key, fetch, wait, log = console.log }) {
+  if (send && !key) throw new Error("BUTTONDOWN_API_KEY is not set.");
   const candidates = slugs.filter((slug) => !ALREADY_PUBLISHED.has(slug));
-  if (!candidates.length) return (log("No new writings."), []);
-
   const headers = { Authorization: `Token ${key}`, "Content-Type": "application/json" };
   let pending = candidates;
   if (key) {
+    // Runs even with nothing new, so a bad key fails now and not on publishing day.
     // If this lookup fails, stop: sending without it could email people twice.
     const emails = [];
     for (let next = API; next;) {
@@ -81,12 +81,12 @@ export async function notify({ slugs, send, key, fetch, wait, log = console.log 
       emails.push(...page.results);
       next = page.next;
     }
+    log("Buttondown accepted the key.");
     const known = (url) =>
       emails.some((email) => email.canonical_url === url || email.body?.includes(url));
     pending = candidates.filter((slug) => !known(`${SITE}/writings/${slug}/`));
-  } else if (send) {
-    throw new Error("BUTTONDOWN_API_KEY is not set.");
   }
+  if (!candidates.length) return (log("No new writings."), []);
   if (!pending.length) return (log("Every new writing was already emailed."), []);
   if (pending.length > MAX_PER_RUN)
     throw new Error(`${pending.length} new writings at once, refusing: ${pending.join(", ")}`);

@@ -63,6 +63,12 @@ test("stops without sending when anything is off", async () => {
   }
 });
 
+test("a bad key fails even with nothing new", async () => {
+  const { posts, options } = fake({ lookup: 401 });
+  await expect(notify({ slugs: [...ALREADY_PUBLISHED], ...options })).rejects.toThrow("401");
+  expect(posts).toEqual([]);
+});
+
 test("dry run sends nothing", async () => {
   const { posts, options } = fake();
   await notify({ slugs: ["new-one"], ...options, send: false, key: undefined });
