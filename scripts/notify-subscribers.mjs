@@ -1,44 +1,42 @@
 /**
- * Email Buttondown subscribers when a new writing goes live.
+ * Email Buttondown subscribers when something new goes live in SECTIONS.
  *
  *   node scripts/notify-subscribers.mjs            show what would be sent
  *   node scripts/notify-subscribers.mjs --send     send it (needs BUTTONDOWN_API_KEY)
  *
- * A writing is new when it is published, is not in ALREADY_PUBLISHED, and no
+ * A post is new when it is not a draft, is not in already-published.json, and no
  * Buttondown email (draft or sent) already links to it. Edits to old posts never send.
- * To publish a writing without an email, add its slug to ALREADY_PUBLISHED.
+ * To publish one without an email, add it to already-published.json.
+ * Files without a status count as published, as they do on the site.
  */
 import { readdirSync, readFileSync } from "node:fs";
+import { sep } from "node:path";
 import { pathToFileURL } from "node:url";
 
 const SITE = "https://jdranpariya.com";
 const API = "https://api.buttondown.com/v1/emails";
 const MAX_PER_RUN = 3;
+const SECTIONS = ["writings", "notes", "library", "odysseys"];
 
 // Published before subscriber emails were set up.
-export const ALREADY_PUBLISHED = new Set([
-  "building-different-box-of-tools",
-  "dont-be-the-drunken-sailor",
-  "educational-reforms-we-need",
-  "everything-worked-that-was-the-problem",
-  "how-not-to-fool-yourself",
-  "icra-2026",
-  "it-was-right-there",
-  "neuro-ai",
-  "nothing-left-to-say",
-  "physical-ai-primer-intro",
-  "the-idol-of-the-oracle",
-]);
+export const ALREADY_PUBLISHED = new Set(
+  JSON.parse(readFileSync(new URL("./already-published.json", import.meta.url), "utf8"))
+);
 
 export function isPublished(source) {
   const frontmatter = source.match(/^---\r?\n([\s\S]*?)\r?\n---/)?.[1] ?? "";
   return Boolean(frontmatter) && !/^status:\s*["']?draft\b/m.test(frontmatter);
 }
 
-export function publishedSlugs(dir) {
-  return readdirSync(dir)
-    .filter((file) => file.endsWith(".md") && isPublished(readFileSync(`${dir}/${file}`, "utf8")))
-    .map((file) => file.slice(0, -3));
+// "src/odysseys/a/b.md" is served at /odysseys/a/b/, so the path is the address.
+export function publishedPosts(root) {
+  return SECTIONS.flatMap((section) =>
+    readdirSync(`${root}/${section}`, { recursive: true })
+      .map((file) => `${section}/${file.split(sep).join("/")}`)
+      .filter((file) => file.endsWith(".md"))
+      .filter((file) => isPublished(readFileSync(`${root}/${file}`, "utf8")))
+      .map((file) => file.replace(/(\/index)?\.md$/, ""))
+  );
 }
 
 const decode = (text) =>
@@ -65,9 +63,9 @@ export function emailFromPage(html, url) {
   };
 }
 
-export async function notify({ slugs, send, key, fetch, wait, log = console.log }) {
+export async function notify({ posts, send, key, fetch, wait, log = console.log }) {
   if (send && !key) throw new Error("BUTTONDOWN_API_KEY is not set.");
-  const candidates = slugs.filter((slug) => !ALREADY_PUBLISHED.has(slug));
+  const candidates = posts.filter((post) => !ALREADY_PUBLISHED.has(post));
   const headers = { Authorization: `Token ${key}`, "Content-Type": "application/json" };
   let pending = candidates;
   if (key) {
@@ -84,16 +82,16 @@ export async function notify({ slugs, send, key, fetch, wait, log = console.log 
     log("Buttondown accepted the key.");
     const known = (url) =>
       emails.some((email) => email.canonical_url === url || email.body?.includes(url));
-    pending = candidates.filter((slug) => !known(`${SITE}/writings/${slug}/`));
+    pending = candidates.filter((post) => !known(`${SITE}/${post}/`));
   }
-  if (!candidates.length) return (log("No new writings."), []);
-  if (!pending.length) return (log("Every new writing was already emailed."), []);
+  if (!candidates.length) return (log("Nothing new to email."), []);
+  if (!pending.length) return (log("Every new post was already emailed."), []);
   if (pending.length > MAX_PER_RUN)
-    throw new Error(`${pending.length} new writings at once, refusing: ${pending.join(", ")}`);
+    throw new Error(`${pending.length} new posts at once, refusing: ${pending.join(", ")}`);
 
   const sent = [];
-  for (const slug of pending) {
-    const url = `${SITE}/writings/${slug}/`;
+  for (const post of pending) {
+    const url = `${SITE}/${post}/`;
     let page = await fetch(url);
     for (let tries = 0; !page.ok && send && tries < 12; tries++) {
       await wait(10_000);
@@ -108,17 +106,17 @@ export async function notify({ slugs, send, key, fetch, wait, log = console.log 
         body: JSON.stringify(email),
       });
       if (!response.ok)
-        throw new Error(`Buttondown rejected ${slug}: ${response.status} ${await response.text()}`);
+        throw new Error(`Buttondown rejected ${post}: ${response.status} ${await response.text()}`);
     }
     log(`${send ? "Sent" : "Would send"}: ${email.subject}\n${email.body}`);
-    sent.push(slug);
+    sent.push(post);
   }
   return sent;
 }
 
 if (import.meta.url === pathToFileURL(process.argv[1] ?? "").href) {
   await notify({
-    slugs: publishedSlugs("src/writings"),
+    posts: publishedPosts("src"),
     send: process.argv.includes("--send"),
     key: process.env.BUTTONDOWN_API_KEY,
     fetch,

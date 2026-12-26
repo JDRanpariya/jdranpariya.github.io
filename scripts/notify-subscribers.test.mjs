@@ -1,5 +1,5 @@
 import { expect, test } from "bun:test";
-import { ALREADY_PUBLISHED, isPublished, notify } from "./notify-subscribers.mjs";
+import { ALREADY_PUBLISHED, isPublished, notify, publishedPosts } from "./notify-subscribers.mjs";
 
 const url = "https://jdranpariya.com/writings/new-one/";
 const html =
@@ -31,9 +31,9 @@ test("drafts are not published", () => {
 });
 
 test("sends a new writing once it is live", async () => {
-  const { posts, options } = fake({ live: [404, 200] });
-  expect(await notify({ slugs: ["new-one"], ...options })).toEqual(["new-one"]);
-  expect(posts).toEqual([
+  const { posts: sent, options } = fake({ live: [404, 200] });
+  expect(await notify({ posts: ["writings/new-one"], ...options })).toEqual(["writings/new-one"]);
+  expect(sent).toEqual([
     {
       subject: "It's New",
       body: `A line.\n\n[Read it on the site](${url})`,
@@ -45,9 +45,9 @@ test("sends a new writing once it is live", async () => {
 });
 
 test("never sends for older or already emailed writings", async () => {
-  const { posts, options } = fake({ emails: [{ canonical_url: "", body: `x ${url}` }] });
-  await notify({ slugs: [...ALREADY_PUBLISHED, "new-one"], ...options });
-  expect(posts).toEqual([]);
+  const { posts: sent, options } = fake({ emails: [{ canonical_url: "", body: `x ${url}` }] });
+  await notify({ posts: [...ALREADY_PUBLISHED, "writings/new-one"], ...options });
+  expect(sent).toEqual([]);
 });
 
 test("stops without sending when anything is off", async () => {
@@ -55,22 +55,37 @@ test("stops without sending when anything is off", async () => {
     [{ lookup: 500 }, {}],
     [{ live: [404] }, {}],
     [{}, { key: undefined }],
-    [{}, { slugs: ["a", "b", "c", "d"] }],
+    [{}, { posts: ["notes/a", "notes/b", "notes/c", "notes/d"] }],
   ]) {
-    const { posts, options } = fake(setup);
-    await expect(notify({ slugs: ["new-one"], ...options, ...change })).rejects.toThrow();
-    expect(posts).toEqual([]);
+    const { posts: sent, options } = fake(setup);
+    await expect(notify({ posts: ["writings/new-one"], ...options, ...change })).rejects.toThrow();
+    expect(sent).toEqual([]);
   }
 });
 
 test("a bad key fails even with nothing new", async () => {
-  const { posts, options } = fake({ lookup: 401 });
-  await expect(notify({ slugs: [...ALREADY_PUBLISHED], ...options })).rejects.toThrow("401");
-  expect(posts).toEqual([]);
+  const { posts: sent, options } = fake({ lookup: 401 });
+  await expect(notify({ posts: [...ALREADY_PUBLISHED], ...options })).rejects.toThrow("401");
+  expect(sent).toEqual([]);
 });
 
 test("dry run sends nothing", async () => {
-  const { posts, options } = fake();
-  await notify({ slugs: ["new-one"], ...options, send: false, key: undefined });
-  expect(posts).toEqual([]);
+  const { posts: sent, options } = fake();
+  await notify({ posts: ["writings/new-one"], ...options, send: false, key: undefined });
+  expect(sent).toEqual([]);
+});
+
+test("sends new notes too", async () => {
+  const { posts: sent, options } = fake();
+  await notify({ posts: ["notes/new-note"], ...options });
+  expect(sent[0].canonical_url).toBe("https://jdranpariya.com/notes/new-note/");
+});
+
+test("finds posts in every section", () => {
+  const posts = publishedPosts("src");
+  expect(posts).toContain("writings/neuro-ai");
+  expect(posts).toContain("notes/icra-2026-vienna");
+  expect(posts).toContain("library/books/sapiens");
+  expect(posts).toContain("odysseys/the-codex-of-understanding");
+  expect(posts).toContain("odysseys/the-codex-of-understanding/sleep");
 });
