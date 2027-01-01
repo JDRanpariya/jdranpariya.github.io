@@ -378,4 +378,5 @@ test("display casing matches acronyms and small words", () => {
   expect(titleCase("what is physical ai")).toBe("What Is Physical AI");
   expect(titleCase("the codex of understanding")).toBe("The Codex of Understanding");
   expect(titleCase("neuroai")).toBe("NeuroAI");
+  expect(titleCase("things in my early 20s")).toBe("Things in My Early 20s");
 });

@@ -49,6 +49,7 @@ export function titleCase(value) {
       if (acronyms.has(lower)) return word.toUpperCase();
       if (i !== indexes[0] && i !== indexes.at(-1) && small.has(lower.replace(/[^a-z]/g, "")))
         return lower;
+      if (/^[^a-z0-9]*[0-9]/.test(lower)) return lower;
       return lower.replace(/[a-z]/, (c) => c.toUpperCase());
     })
     .join("");

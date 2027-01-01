@@ -188,6 +188,8 @@ export default function (eleventyConfig) {
         if (i !== firstIdx && i !== lastIdx && SMALL_WORDS.has(bare)) {
           return lower;
         }
+        // Tokens starting with a digit stay lowercase (20s, 2nd, 5x).
+        if (/^[^a-z0-9]*[0-9]/.test(lower)) return lower;
         // Capitalize first alphabetic char of the token, keep rest lowercase.
         return lower.replace(/([a-z])/, (c) => c.toUpperCase());
       })
