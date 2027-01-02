@@ -1,7 +1,7 @@
 ---
 title: "the idol of the oracle"
 published: 2026-12-23
-lastUpdated: 2026-12-23
+lastUpdated: 2027-01-02
 tags: [AI, learning]
 status: "published"
 section: "writings"
@@ -19,7 +19,23 @@ Imagine a prince born in the great Ottoman Empire, raised in the Kafes[^2]! You 
 
 It strips away the struggle and frustration, the gap between your current ability to solve problems and getting to the solution, which actually leads to what we call learning. What this struggle was doing was putting us into an uncomfortable position to make us think, and ask the right questions that will lead to the solution we need. We hand over our ability to think and ask the right questions, and depend on AI to do it.
 
-We were already struggling with understanding before AI. Feynman described it in his lecture in Brazil, where students could tell you everything word for word without understanding it[^3]. Now we ain't even trying to learn at that shallow level.
+We were already struggling with understanding before AI. Feynman described it in his lecture in Brazil, where students could tell you everything word for word without understanding it[^3].
+
+> A Greek scholar who loves the Greek language,
+> who knows that in his own country there aren't many children studying Greek.
+> But he comes to another country, where he is delighted to find everybody
+> studying Greek, even the smaller kids in the elementary schools. He goes to the
+> examination of a student who is coming to get his degree in Greek, and asks
+> him, "What were Socrates' ideas on the relationship between Truth and
+> Beauty?" And the student can't answer. Then he asks the student, "What did
+> Socrates say to Plato in the Third Symposium?" the student lights up and goes,
+> "Brrrrrrrr-up", he tells you everything, word for word, that Socrates said, in
+> beautiful Greek.
+>
+> But what Socrates was talking about in the Third Symposium was the
+> relationship between Truth and Beauty!
+
+Now we ain't even trying to learn at that shallow level.
 
 So how do you deal with this idol? Make it ask you the questions. When I do this, it forces me to pay more attention and answer questions I don't want to go over, things I consider obvious. And after reading something, try to reconstruct the ideas in a smaller fashion on your own. Struggle first, then ask the oracle.
 
@@ -28,17 +44,3 @@ So how do you deal with this idol? Make it ask you the questions. When I do this
 [^2]: [Kafes](https://en.wikipedia.org/wiki/Kafes) means cage. It was the part of the Ottoman Imperial Harem where possible heirs to the throne were kept under house arrest and constant surveillance.
 
 [^3]: From [Surely You're Joking, Mr. Feynman!](/library/books/surely-you-are-joking-mr-feynman/), which I've also written about in [what I think education is missing](/writings/educational-reforms-we-need/#are-we-doing-exams-right%3F).
-
-    > A Greek scholar who loves the Greek language,
-    > who knows that in his own country there aren't many children studying Greek.
-    > But he comes to another country, where he is delighted to find everybody
-    > studying Greek, even the smaller kids in the elementary schools. He goes to the
-    > examination of a student who is coming to get his degree in Greek, and asks
-    > him, "What were Socrates' ideas on the relationship between Truth and
-    > Beauty?" And the student can't answer. Then he asks the student, "What did
-    > Socrates say to Plato in the Third Symposium?" the student lights up and goes,
-    > "Brrrrrrrr-up", he tells you everything, word for word, that Socrates said, in
-    > beautiful Greek.
-    >
-    > But what Socrates was talking about in the Third Symposium was the
-    > relationship between Truth and Beauty!

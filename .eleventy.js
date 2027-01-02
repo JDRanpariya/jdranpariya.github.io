@@ -58,7 +58,9 @@ const NON_CONTENT_TAGS = [
 
 const FAVORITE_WRITING_SLUGS = [
   "dont-be-the-drunken-sailor",
-  "building-different-box-of-tools",
+  "it-was-right-there",
+  "things-i-learned-in-my-early-20s",
+  "the-idol-of-the-oracle",
   "educational-reforms-we-need",
 ];
 
